@@ -1,0 +1,49 @@
+# Protocolo Gorrito de Rana — Proyectos BDC
+
+Bitácora de control del desarrollo del sitio web de Proyectos BDC. Cada entrada registra qué se hizo, en qué archivos y qué queda pendiente.
+
+---
+
+## 2026-12-02 — Creación del sitio a partir de la base de Grupo Bracon
+
+**Hecho:**
+- Se creó el proyecto en `~/Documents/GitHub/proyectos-bdc` copiando la base estática de Bracon (HTML/CSS/JS) y eliminando las páginas de carpintería, herrería y construcción.
+- Se analizaron las 73 fotos públicas de la página de Facebook (`facebook.com/siape.cun`, "Renta de generadores de luz" / PROYECTOS BDC). Servicios detectados además de generadores: mantenimiento a plantas, plataformas de elevación Genie (tijera, articulada, telescópica), manipulador telescópico, grúa articulada, grúa de elevación, grúa de plataforma, remolque y flete, volquetes, excavadoras, transformadores (renta y venta), tableros de distribución eléctrica, torres de iluminación y generadores portátiles Champion Dual Fuel.
+- Se descargó el logo en alta resolución y se generaron `logo-bdc.png`, `logo-gear.png` (transparentes) y `favicon.png`.
+- Se recortaron 22 fotos limpias (sin texto) de los flyers para heroes y tarjetas (`assets/img/fotos/`) y se guardaron 50 flyers completos para la galería (`assets/img/promos/`). Se excluyeron flyers de temporada (Halloween, Fiestas Patrias), duplicados y los que mostraban números de teléfono distintos.
+- Se cambió la paleta a negro + dorado (`--ink-*`, `--gold-*`) y la tipografía de títulos a Barlow Condensed.
+- Páginas: Inicio, Plantas de Luz, Elevación y Grúas, Maquinaria y Flete, Mantenimiento, Galería (con filtros y visor), Contacto (formulario a WhatsApp con ubicación y tiempo de renta).
+- Se quitaron los testimonios inventados de la base; se reemplazaron por la sección "Cómo trabajamos".
+
+**Pendiente:**
+- [ ] Confirmar vigencia de la promoción de flete gratis.
+- [ ] Conseguir fotos originales sin texto para mejorar la calidad.
+- [ ] Definir dominio / hosting y crear el repositorio remoto.
+
+---
+
+## 2026-12-02 — Ajustes de header, fotos y marcas
+
+**Hecho:**
+- Header: el texto "PROYECTOS BDC" se encimaba con "Inicio" entre 1366 y 1920 px. La marca ya no se encoge (`flex-shrink: 0`), el header es más ancho (1360 px) y el menú se compacta entre 1181 y 1360 px. Se verificó que no se enciman entre 1200 y 1920 px.
+- Quiénes somos: se cambió la franja panorámica recortada por `planta-industrial.jpg`, mostrada completa (sin recorte, con `aspect-ratio`).
+- Barra de cifras: ahora usa `excavadora-volquete.jpg` con overlay más ligero y más altura, para que la foto tenga presencia.
+- Se quitó la sección "Trabajamos con marcas líderes" del inicio.
+- Hero del inicio inicia con la foto del traslado Genie; tarjetas de Plantas y Maquinaria usan `planta-traslado` y `volquete` para no repetir fotos.
+- Se agregó `?v=2` a CSS/JS para que el navegador no muestre versiones viejas.
+
+---
+
+## 2026-12-02 — Auditoría de fotos, textos y responsividad (v3)
+
+**Hecho:**
+- Auditoría automática de cada espacio con foto (7 páginas, 1440 y 375 px): los heroes estiraban las fotos 3–6x y en celular mostraban solo 13–25% de la imagen; varias tarjetas y splits recortaban hasta la mitad (ej. la plataforma de tijera en "En renta para").
+- Fotos mejoradas: se re-recortaron para quitar restos de los flyers (textos "GEN", "Genie", "TU CAR", franjas amarillas), se escalaron a 1600 px con Lanczos, enfoque suave y el mismo ajuste de color para que todas se vean coherentes. Se eliminaron `transformador-grua` (cielo de Halloween) y `mantenimiento-motor`.
+- Versiones 4:3 sin recortes (`assets/img/fotos/4x3/`): si la foto no tiene proporción 4:3 se muestra completa sobre un fondo difuminado de la misma foto.
+- Hero rediseñado en todas las páginas: texto a la izquierda y foto completa enmarcada a la derecha (marco dorado), con el fondo de la misma foto difuminado; controles (puntos y flechas) bajo la foto. En celular la foto va debajo del texto.
+- Tarjetas, splits y heroes usan las versiones 4:3. Bandas de cifras y de llamada a la acción usan fotos panorámicas sin parallax; en celular la foto se muestra completa arriba del texto.
+- Textos: cifra "R·V·S" cambiada por "6 líneas de servicio", flecha de texto cambiada por ícono, "sureste" en minúscula, concordancia en Maquinaria ("Equipo listo…"), alt de galería sin duplicar, campo "Modalidad" en el formulario de contacto.
+- Responsividad: verificado sin desbordes horizontales, sin textos encimados ni texto sobre la foto del hero en 320, 375, 414, 768, 1024, 1280, 1440 y 1920 px. Botones largos ahora pueden ocupar dos líneas en celular. Galería de promociones a 2 columnas en celular.
+- Sin emojis: solo íconos SVG.
+- WhatsApp: todos los botones (`data-wa-link`) usan el número de las imágenes de cotización, 998 321 8897 (`BDC.whatsappNumber = "529983218897"`). Se revisó el teléfono de las 50 publicaciones de la galería: se retiraron la 49 (decía 998 331 8897) y la 19 (decía "Servicio a todo el Perú"). Quedan 48.
+- Instagram: se agregó @proyectos_.bdc (https://www.instagram.com/proyectos_.bdc/) junto a Facebook en el footer de todas las páginas (ícono y texto) y en la tarjeta de contacto.
