@@ -107,3 +107,12 @@ Bitácora de control del desarrollo del sitio web de Proyectos BDC. Cada entrada
 - Nota en la página: "No incluyen servicio de traslado."
 - Botones de WhatsApp: se reemplazó el ícono de globo de chat por el logotipo oficial de WhatsApp en todo el sitio (header, botones, footer, contacto, cotizador y botón flotante).
 - Header: el ícono de WhatsApp ahora mide 20 px, igual que Facebook e Instagram (en celular queda en 22 px con área de toque de 40 px).
+
+---
+
+## 2026-12-02 — "Cotizar en línea" más visible en celular
+
+- Barra fija inferior en celular (≤960 px) en todas las páginas: botón amarillo "Cotizar en línea" + botón de WhatsApp. Reemplaza al botón flotante en celular; en el cotizador no aparece porque ya tiene su propia barra.
+- Portadas: el botón principal ahora es "Cotizar en línea" (abre el cotizador con el servicio de la página) y WhatsApp queda como segunda opción.
+- Menú desplegable en celular: "Cotizar en línea" en amarillo y al principio.
+- Verificado sin desbordes en 320–1920 px; en escritorio el botón sigue a la derecha del menú.

@@ -409,3 +409,26 @@ section { padding: 72px 0; }
   .header-right .icon-btn { width: 40px; height: 40px; }
   .header-right .icon-btn .icon { width: 22px; height: 22px; }
 }
+
+/* ---------- Escritorio: el botón de cotizar va a la derecha del menú ---------- */
+.nav-row .bar > .nav-cta { order: 2; }
+.nav-row .bar > .main-nav { order: 1; }
+
+/* ---------- Celular: cotizar en línea siempre visible ---------- */
+.m-bar { display: none; }
+@media (max-width: 960px) {
+  .nav-row .bar > .nav-cta { order: 0; background: var(--yellow); border-color: var(--yellow); color: var(--black); font-weight: 600; margin: 12px 0 6px; }
+  .nav-row .bar > .main-nav { order: 1; }
+  .wa-float { display: none; }
+  .m-bar {
+    display: flex; gap: 10px; align-items: center;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 940;
+    padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom));
+    background: rgba(0,0,0,0.96); border-top: 1px solid #262626;
+    box-shadow: 0 -6px 20px rgba(0,0,0,0.25);
+  }
+  .m-bar .m-quote { flex: 1; padding: 13px 16px; font-size: 1rem; }
+  .m-bar .m-wa { width: 48px; height: 48px; flex-shrink: 0; border-radius: 50%; background: #25d366; color: #fff; display: flex; align-items: center; justify-content: center; }
+  .m-bar .m-wa .icon { width: 26px; height: 26px; }
+  body { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+}
