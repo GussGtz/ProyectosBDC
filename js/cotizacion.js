@@ -27,6 +27,7 @@
     `Vigencia de esta cotización: ${CAT.vigenciaDias} días, dependiendo de las condiciones económicas del país o del tipo de cambio.`
   ];
   const CONDICION_DIESEL = "La renta no incluye el diésel, solo para pruebas de arranque.";
+  const CONDICION_TRASLADO = "No incluye servicio de traslado.";
   const CONDICION_DISPONIBILIDAD = "Precios sujetos a disponibilidad del equipo al momento de confirmar.";
   const REQUISITOS = ["INE del representante legal", "INE del encargado del equipo", "Comprobante de domicilio", "Constancia de situación fiscal", "Ficha de pago al 100%"];
   const CIERRE = "Sin más por el momento, nos ponemos a su disposición para cualquier consulta o información adicional.";
@@ -42,7 +43,7 @@
   const ICONS = JSON.parse(document.getElementById("cot-icons").textContent);
 
   // ---------- Estado ----------
-  let state = load() || { cat: null, items: [], cliente: { empresa: "", telefono: "", correo: "", direccion: "", zona: "" }, flete: true, folio: null };
+  let state = load() || { cat: null, items: [], cliente: { empresa: "", telefono: "", correo: "", direccion: "", zona: "" }, folio: null };
   if (!state.folio) state.folio = newFolio();
 
   function newFolio() {
@@ -79,15 +80,6 @@
     }
     return { concepto: f.eq.nombre, cant: plural(it.equipos, "servicio"), precio: rate, total: rate * it.equipos, cat: f.cat.id, tipo };
   }
-  function fleteLine(lines) {
-    const zona = CAT.zonas.find((z) => z.id === state.cliente.zona);
-    const needs = lines.some((l) => l.tipo === "renta" || l.tipo === "venta");
-    if (!state.flete || !needs || !zona) return null;
-    const promo = zona.promo && lines.some((l) => l.tipo === "renta" && CAT.promoFleteCategorias.includes(l.cat));
-    if (zona.flete == null) return { concepto: `Flete de entrega y recolección (${zona.nombre})`, cant: "1 viaje", precio: 0, total: 0, txt: "Por confirmar", cat: "flete", tipo: "flete" };
-    if (promo) return { concepto: `Flete de entrega y recolección (${zona.nombre}), promoción`, cant: "1 viaje", precio: 0, total: 0, txt: "Sin costo", cat: "flete", tipo: "flete" };
-    return { concepto: `Flete de entrega y recolección (${zona.nombre})`, cant: "1 viaje", precio: zona.flete, total: zona.flete, cat: "flete", tipo: "flete" };
-  }
   const qtyLabel = (it) => it.cant || "";
   const priceTxt = (it) => it.txt || money.format(it.precio);
   const totalTxt = (it) => it.txt || money.format(it.total);
@@ -118,15 +110,15 @@
   }
 
   function collect() {
-    const lines = state.items.map(lineFromItem).filter(Boolean);
-    const fl = fleteLine(lines);
-    const all = fl ? lines.concat(fl) : lines;
+    const all = state.items.map(lineFromItem).filter(Boolean);
+    const lines = all;
     const subtotal = all.reduce((a, l) => a + l.total, 0);
     const ivaAmt = Math.round(subtotal * CAT.iva * 100) / 100;
     const zona = CAT.zonas.find((z) => z.id === state.cliente.zona);
     const ubic = [state.cliente.direccion.trim(), zona ? zona.nombre : ""].filter(Boolean).join(", ");
     const condiciones = CONDICIONES_BASE.slice();
     if (lines.some((l) => l.cat === "plantas" && l.tipo === "renta")) condiciones.push(CONDICION_DIESEL);
+    if (!state.items.some((i) => i.id === "flete")) condiciones.push(CONDICION_TRASLADO);
     condiciones.push(CONDICION_DISPONIBILIDAD);
     return {
       folio: state.folio, fecha: todayISO(), ciudad: "Cancún, Q. Roo",
@@ -394,7 +386,7 @@
 
   // ---------- Interfaz del cotizador ----------
   const catsEl = $("#cot-cats"), catalogEl = $("#cot-catalog"), cartEl = $("#cot-cart");
-  const fEmpresa = $("#c-empresa"), fTel = $("#c-telefono"), fCorreo = $("#c-correo"), fDir = $("#c-direccion"), fZona = $("#c-zona"), fFlete = $("#c-flete");
+  const fEmpresa = $("#c-empresa"), fTel = $("#c-telefono"), fCorreo = $("#c-correo"), fDir = $("#c-direccion"), fZona = $("#c-zona");
 
   function renderCats() {
     catsEl.innerHTML = CAT.categorias.map((c) => {
@@ -466,19 +458,15 @@
       cartEl.innerHTML = `<p class="cot-empty">Aún no has agregado equipos. Elige un servicio y presiona “Agregar”.</p>`;
     } else {
       cartEl.innerHTML = q.items.map((l, i) => `
-        <div class="cart-row${l.tipo === "flete" ? " auto" : ""}">
-          <div class="cart-info"><strong>${esc(l.concepto)}</strong><span>${esc(l.cant)}${l.tipo === "flete" ? " · se agrega según tu zona" : " · " + esc(priceTxt(l)) + (l.tipo === "renta" ? " por equipo" : " c/u")}</span></div>
+        <div class="cart-row">
+          <div class="cart-info"><strong>${esc(l.concepto)}</strong><span>${esc(l.cant)} · ${esc(priceTxt(l))}${l.tipo === "renta" ? " por equipo" : " c/u"}</span></div>
           <strong class="cart-total">${esc(totalTxt(l))}</strong>
-          ${l.tipo === "flete" ? "" : `<button type="button" class="cart-remove" data-remove="${i}" aria-label="Quitar ${esc(l.concepto)}">${ICONS.x}</button>`}
+          <button type="button" class="cart-remove" data-remove="${i}" aria-label="Quitar ${esc(l.concepto)}">${ICONS.x}</button>
         </div>`).join("");
     }
     $("#cot-sum-sub").textContent = money.format(q.subtotal);
     $("#cot-sum-iva").textContent = money.format(q.ivaAmt);
     $("#cot-sum-total").textContent = money.format(q.total);
-    const zona = CAT.zonas.find((z) => z.id === state.cliente.zona);
-    $("#c-flete-note").textContent = !zona ? "Selecciona tu zona para calcular el flete."
-      : zona.flete == null ? "El flete para tu zona se confirma con un asesor."
-      : zona.promo ? `Flete ${money.format(zona.flete)}. Sin costo en la renta de plantas de luz.` : `Flete ${money.format(zona.flete)} por viaje redondo.`;
   }
 
   function update() {
@@ -582,12 +570,11 @@
     update();
   }));
   fZona.addEventListener("change", () => { state.cliente.zona = fZona.value; update(); });
-  fFlete.addEventListener("change", () => { state.flete = fFlete.checked; update(); });
   document.querySelectorAll("[data-action=pdf]").forEach((b) => b.addEventListener("click", downloadPDF));
   document.querySelectorAll("[data-action=print]").forEach((b) => b.addEventListener("click", printDoc));
   document.querySelectorAll("[data-action=wa]").forEach((b) => b.addEventListener("click", sendWhatsApp));
   $("#cot-reset").addEventListener("click", () => {
-    state = { cat: null, items: [], cliente: { empresa: "", telefono: "", correo: "", direccion: "", zona: "" }, flete: true, folio: newFolio() };
+    state = { cat: null, items: [], cliente: { empresa: "", telefono: "", correo: "", direccion: "", zona: "" }, folio: newFolio() };
     fillClient(); renderCatalog(); update(); setStatus("Se inició una nueva cotización.", "ok");
     root.scrollIntoView({ behavior: "smooth", block: "start" });
   });
@@ -596,7 +583,7 @@
 
   function fillClient() {
     fEmpresa.value = state.cliente.empresa; fTel.value = state.cliente.telefono; fCorreo.value = state.cliente.correo;
-    fDir.value = state.cliente.direccion; fZona.value = state.cliente.zona; fFlete.checked = state.flete !== false;
+    fDir.value = state.cliente.direccion; fZona.value = state.cliente.zona;
   }
 
   // ---------- Inicio ----------

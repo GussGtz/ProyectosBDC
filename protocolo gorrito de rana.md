@@ -97,3 +97,11 @@ Bitácora de control del desarrollo del sitio web de Proyectos BDC. Cada entrada
 **Pendiente:**
 - [ ] Reemplazar los precios de ejemplo de `js/precios.js` por los precios reales.
 - [ ] Folio consecutivo real requiere un servidor (hoy se genera con fecha y hora).
+
+---
+
+## 2026-12-02 — Cotizador sin flete
+
+- Se quitó del cotizador la casilla "Incluir flete", el cálculo por zona y la promoción de flete. La zona queda solo como dato de ubicación del cliente (`js/precios.js` ya no tiene precios de flete).
+- En las condiciones comerciales se agrega "No incluye servicio de traslado." (no aparece si el cliente agrega a propósito el servicio de remolque y flete del catálogo de Maquinaria).
+- Nota en la página: "No incluyen servicio de traslado."

@@ -53,4 +53,4 @@ Luego visita `http://localhost:5190`.
 
 ## Precios del cotizador
 
-Los precios del cotizador están en `js/precios.js` y hoy son **de ejemplo (ficticios)**. Para usar los reales, edita los montos de cada equipo (`dia`, `semana`, `mes`, `venta`, `servicio`) y el flete por zona. Todos los montos son en MXN antes de IVA.
+Los precios del cotizador están en `js/precios.js` y hoy son **de ejemplo (ficticios)**. Para usar los reales, edita los montos de cada equipo (`dia`, `semana`, `mes`, `venta`, `servicio`). Todos los montos son en MXN antes de IVA.

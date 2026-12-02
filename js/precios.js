@@ -91,14 +91,12 @@ window.BDC_PRECIOS = {
     }
   ],
 
-  // Flete de entrega y recolección según la zona (precio por viaje redondo)
+  // Zonas de servicio (solo para la ubicación del cliente)
   zonas: [
-    { id: "cancun", nombre: "Cancún", flete: 1500, promo: true },
-    { id: "puerto-morelos", nombre: "Puerto Morelos", flete: 2200, promo: false },
-    { id: "playa", nombre: "Playa del Carmen", flete: 3200, promo: true },
-    { id: "tulum", nombre: "Tulum", flete: 4800, promo: true },
-    { id: "otra", nombre: "Otra zona del sureste", flete: null, promo: false }
-  ],
-  // Promoción: flete sin costo en la renta de plantas de luz en las zonas marcadas con promo
-  promoFleteCategorias: ["plantas"]
+    { id: "cancun", nombre: "Cancún" },
+    { id: "puerto-morelos", nombre: "Puerto Morelos" },
+    { id: "playa", nombre: "Playa del Carmen" },
+    { id: "tulum", nombre: "Tulum" },
+    { id: "otra", nombre: "Otra zona del sureste" }
+  ]
 };
