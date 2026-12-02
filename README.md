@@ -15,10 +15,11 @@ proyectos-bdc/
 ├── mantenimiento.html  Mantenimiento a plantas generadoras
 ├── galeria.html        Galería de equipos y promociones (con filtros)
 ├── contacto.html       Formulario -> WhatsApp
-├── cotizar.html        Generador de cotizaciones en PDF (formato F-001507)
+├── cotizar.html        Cotizador en línea para clientes, genera PDF (formato F-001507)
 ├── css/styles.css
 ├── js/main.js          Número de WhatsApp en la constante BDC
 ├── js/cotizacion.js    Lógica del cotizador y PDF vectorial (jsPDF)
+├── js/precios.js       Catálogo y lista de precios (HOY CON PRECIOS DE EJEMPLO)
 ├── css/cotizacion.css  Estilos del cotizador y del documento
 └── assets/img/
     ├── logo-bdc.png    Logo completo (fondo transparente)
@@ -49,3 +50,7 @@ Luego visita `http://localhost:5190`.
 - Vigencia de la promoción "Si nos rentas, te regalamos el flete".
 - Marcas de equipo que se muestran en la sección "Trabajamos con marcas líderes" (tomadas de las fotos).
 - Fotos originales en alta calidad sin textos (las actuales son recortes de los flyers de Facebook).
+
+## Precios del cotizador
+
+Los precios del cotizador están en `js/precios.js` y hoy son **de ejemplo (ficticios)**. Para usar los reales, edita los montos de cada equipo (`dia`, `semana`, `mes`, `venta`, `servicio`) y el flete por zona. Todos los montos son en MXN antes de IVA.

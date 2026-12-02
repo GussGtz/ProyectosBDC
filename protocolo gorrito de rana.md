@@ -78,3 +78,22 @@ Bitácora de control del desarrollo del sitio web de Proyectos BDC. Cada entrada
 - Con muchos conceptos el documento se compacta para caber en una hoja; si aun así no cabe, avisa.
 - Los botones "Cotizar" del header, "Generar cotización" del menú, las tarjetas de equipo (llegan con el equipo precargado) y la franja de cierre de cada página llevan a la nueva sección. Los botones "por WhatsApp" siguen enviando a WhatsApp.
 - Verificado: PDF comparado contra el original lado a lado; prueba con 7 conceptos; sin desbordes en 320–1920 px.
+
+---
+
+## 2026-12-02 — Cotizador en línea para clientes (v6)
+
+**Motivo:** el cotizador no debe dejar que el cliente edite el documento; la cotización se arma sola con lo que el cliente selecciona.
+
+**Hecho:**
+- `cotizar.html` ahora es un asistente de 4 pasos: 1) servicio (Plantas de luz, Equipo eléctrico, Plataformas de elevación, Grúas, Maquinaria y flete, Mantenimiento), 2) equipos del catálogo con modalidad (renta por día, semana o mes, compra o servicio), cantidad y duración, 3) resumen con subtotal, IVA y total, 4) datos del cliente (nombre o empresa, teléfono, correo, zona y dirección).
+- El cliente no edita precios, textos, folio ni fecha: folio automático, fecha del día, título de la tabla, texto de presentación, condiciones (la del diésel solo si renta plantas) y requisitos se generan solos. La vista previa del formato F-001507 se llena en vivo.
+- Flete de entrega y recolección automático según la zona; sin costo en la renta de plantas de luz en Cancún, Playa del Carmen y Tulum (promoción).
+- Lista de precios en `js/precios.js` con valores DE EJEMPLO (ficticios), lista para reemplazarse por los precios reales.
+- Las tarjetas "Cotizar" del sitio abren el cotizador con ese equipo ya agregado; las franjas de cierre abren el servicio correspondiente.
+- Validación antes de descargar (equipo, nombre, teléfono de 10 dígitos, correo, zona). Botones: Descargar PDF, Enviar por WhatsApp (con resumen) e Imprimir.
+- Verificado: PDF generado por un cliente simulado (3 equipos + flete en promoción) revisado contra el formato; sin desbordes de 320 a 1920 px.
+
+**Pendiente:**
+- [ ] Reemplazar los precios de ejemplo de `js/precios.js` por los precios reales.
+- [ ] Folio consecutivo real requiere un servidor (hoy se genera con fecha y hora).
