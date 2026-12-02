@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Generar cotización | Proyectos BDC</title>
+<meta name="description" content="Genera una cotización profesional en PDF de renta, venta o mantenimiento de equipo con Proyectos BDC." />
+<meta name="theme-color" content="#000000" />
+<meta property="og:title" content="Generar cotización | Proyectos BDC" />
+<meta property="og:description" content="Genera una cotización profesional en PDF de renta, venta o mantenimiento de equipo con Proyectos BDC." />
+<meta property="og:image" content="assets/img/logo-og.jpg" />
+<link rel="icon" type="image/png" href="assets/img/favicon.png" />
+<link rel="apple-touch-icon" href="assets/img/favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css?v=5" />
+<link rel="stylesheet" href="css/cotizacion.css?v=5" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-top">
+    <div class="bar">
+      <div class="header-left">
+        <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+        <div class="seg">
+          <a href="cotizar.html" class="on"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/></svg>Cotizar</a>
+          <a href="tel:+529983218897" class="call"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/></svg><span>998 321 8897</span></a>
+        </div>
+      </div>
+      <a href="index.html" class="brand" aria-label="Proyectos BDC, inicio">
+        <img class="brand-mark" src="assets/img/logo-gear.png" alt="" />
+        <span class="brand-text"><strong>PROYECTOS BDC</strong><small>Equipos y maquinaria</small></span>
+      </a>
+      <div class="header-right">
+        <a href="index.html#zonas" class="hide-lg"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"/></svg>Zonas de servicio</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="https://www.facebook.com/siape.cun" target="_blank" rel="noopener" aria-label="Facebook"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.25"/><path d="M14.25 8.5h-1.5a1.5 1.5 0 0 0-1.5 1.5V12H9.5v2h1.75v5.25h2V14h1.6l.25-2h-1.85v-1.5c0-.28.22-.5.5-.5h1.5V8.5Z"/></svg></a>
+        <a href="https://www.instagram.com/proyectos_.bdc/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.75" y="3.75" width="16.5" height="16.5" rx="4.5"/><circle cx="12" cy="12" r="3.75"/><circle cx="16.6" cy="7.4" r="0.75" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" data-wa-link class="icon-btn" aria-label="Cotizar por WhatsApp"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 0 1-.825-.242m9.345-8.334a2.126 2.126 0 0 0-.476-.095 48.64 48.64 0 0 0-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0 0 11.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="nav-row">
+    <div class="bar">
+      <nav class="main-nav" aria-label="Menú principal">
+        <a href="index.html">Inicio</a>
+        <a href="generadores.html">Plantas de luz</a>
+        <a href="elevacion.html">Plataformas y grúas</a>
+        <a href="maquinaria.html">Maquinaria y flete</a>
+        <a href="mantenimiento.html">Mantenimiento</a>
+        <a href="galeria.html">Galería</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+      <a href="cotizar.html" class="nav-cta"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/></svg>Generar cotización</a>
+    </div>
+  </div>
+</header>
+
+<section class="page-title">
+  <div class="container">
+    <div class="crumb"><a href="index.html">Inicio</a><span>/</span>Generar cotización</div>
+    <h1>Generar cotización</h1>
+    <p>Llena los datos y obtén al instante una cotización profesional en PDF con el formato oficial de Proyectos BDC. Puedes descargarla, imprimirla o enviárnosla por WhatsApp.</p>
+  </div>
+</section>
+
+<section class="quote-tool">
+  <div class="container">
+    <div class="quote-layout">
+      <form id="quote-form" novalidate>
+        <div class="q-panel">
+          <h2><span class="num">1</span>Datos de la cotización</h2>
+          <div class="q-body">
+            <div class="q-row">
+              <div class="q-field"><label for="folio">Folio</label><input id="folio" name="folio" autocomplete="off"></div>
+              <div class="q-field"><label for="fecha">Fecha</label><input id="fecha" name="fecha" type="date"></div>
+            </div>
+            <div class="q-field"><label for="ciudad">Lugar</label><input id="ciudad" name="ciudad" value="Cancún, Q. Roo"></div>
+            <div class="q-field">
+              <label>Tipo de cotización</label>
+              <div class="seg-choice">
+                <label><input type="radio" name="tipo" value="Renta" checked>Renta</label>
+                <label><input type="radio" name="tipo" value="Venta">Venta</label>
+                <label><input type="radio" name="tipo" value="Mantenimiento">Mantenimiento</label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="q-panel">
+          <h2><span class="num">2</span>Datos del cliente</h2>
+          <div class="q-body">
+            <div class="q-field"><label for="empresa">Empresa o cliente</label><input id="empresa" name="empresa" placeholder="Nombre de la empresa o persona" autocomplete="organization" required></div>
+            <div class="q-row">
+              <div class="q-field"><label for="telefono">Teléfono</label><input id="telefono" name="telefono" type="tel" placeholder="10 dígitos" autocomplete="tel"></div>
+              <div class="q-field"><label for="correo">Correo</label><input id="correo" name="correo" type="email" placeholder="correo@empresa.com" autocomplete="email"></div>
+            </div>
+            <div class="q-field"><label for="ubicacion">Ubicación del proyecto</label><input id="ubicacion" name="ubicacion" placeholder="Ej. Cancún, Playa del Carmen, Tulum"></div>
+          </div>
+        </div>
+
+        <div class="q-panel">
+          <h2><span class="num">3</span>Conceptos</h2>
+          <div class="q-body">
+            <div class="q-field"><label for="titulo">Título de la tabla</label><input id="titulo" name="titulo" list="titulos" placeholder="Se llena automáticamente"></div>
+            <div id="items" class="items"></div>
+            <button type="button" class="add-item" id="add-item"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>Agregar concepto</button>
+            <p class="q-hint">Precio unitario por equipo para el periodo indicado. Si lo dejas vacío aparecerá como “Por definir”.</p>
+            <label class="q-check"><input type="checkbox" id="iva" checked>Agregar IVA (16%)</label>
+            <div class="totals-box">
+              <div><span>Subtotal</span><span id="sum-sub">$0.00</span></div>
+              <div><span>IVA</span><span id="sum-iva">$0.00</span></div>
+              <div class="grand"><span>Total MXN</span><span id="sum-total">$0.00</span></div>
+            </div>
+          </div>
+        </div>
+
+        <details class="q-panel">
+          <summary><span style="display:flex;align-items:center;gap:10px;"><span class="num">4</span>Textos, condiciones y requisitos</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg></summary>
+          <div class="q-body">
+            <div class="q-field"><label for="intro">Texto de presentación</label><textarea id="intro" name="intro" rows="3" placeholder="Se llena automáticamente"></textarea></div>
+            <div class="q-field"><label for="vigencia">Vigencia (días)</label><input id="vigencia" name="vigencia" type="number" min="1" value="10"></div>
+            <div class="q-field"><label for="condiciones">Condiciones comerciales (una por línea)</label><textarea id="condiciones" name="condiciones" rows="4"></textarea></div>
+            <div class="q-field"><label for="requisitos">Requisitos, copias (uno por línea)</label><textarea id="requisitos" name="requisitos" rows="5"></textarea></div>
+            <div class="q-field"><label for="cierre">Texto de cierre</label><textarea id="cierre" name="cierre" rows="2"></textarea></div>
+            <button type="button" class="btn btn-outline btn-sm" id="reset-text" style="justify-self:start;">Restablecer textos</button>
+          </div>
+        </details>
+
+        <div class="mobile-actions">
+          <button type="submit" class="btn btn-primary" data-action="pdf"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/></svg>Descargar PDF</button>
+          <button type="button" class="btn btn-outline" data-action="wa"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 0 1-.825-.242m9.345-8.334a2.126 2.126 0 0 0-.476-.095 48.64 48.64 0 0 0-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0 0 11.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155"/></svg>Enviar</button>
+        </div>
+        <button type="button" class="btn btn-outline" id="new-quote" style="width:100%;"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>Nueva cotización</button>
+      </form>
+
+      <div class="preview-col">
+        <div class="preview-bar">
+          <h2>Vista previa</h2>
+          <div class="btns">
+            <button type="button" class="btn btn-primary" data-action="pdf"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/></svg>Descargar PDF</button>
+            <button type="button" class="btn btn-outline" data-action="print">Imprimir</button>
+            <button type="button" class="btn btn-outline" data-action="wa"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 0 1-.825-.242m9.345-8.334a2.126 2.126 0 0 0-.476-.095 48.64 48.64 0 0 0-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0 0 11.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155"/></svg>Enviar por WhatsApp</button>
+          </div>
+        </div>
+        <div class="preview-frame">
+          <div class="preview-scale" id="preview-scale"><div class="q-doc" id="q-doc"></div></div>
+        </div>
+        <p class="q-status" id="q-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<datalist id="catalogo"><option value="Renta de planta generadora en remolque"></option><option value="Renta de generador portátil Dual Fuel"></option><option value="Renta de torre de iluminación"></option><option value="Renta de tablero de distribución eléctrica"></option><option value="Renta de transformador"></option><option value="Renta de plataforma de tijera"></option><option value="Renta de plataforma de brazo articulado"></option><option value="Renta de plataforma telescópica"></option><option value="Renta de manipulador telescópico"></option><option value="Renta de montacargas"></option><option value="Renta de excavadora"></option><option value="Renta de volquete"></option><option value="Servicio de grúa articulada"></option><option value="Servicio de grúa de plataforma"></option><option value="Servicio de remolque y flete"></option><option value="Mantenimiento preventivo a planta generadora"></option><option value="Mantenimiento correctivo a planta generadora"></option><option value="Venta de planta generadora"></option><option value="Venta de generador portátil"></option><option value="Venta de transformador"></option><option value="Venta de tablero de distribución eléctrica"></option></datalist>
+<datalist id="titulos"><option value="RENTA DE GENERADORES"></option><option value="RENTA DE PLATAFORMAS DE ELEVACIÓN"></option><option value="RENTA DE MAQUINARIA PESADA"></option><option value="RENTA DE GRÚAS Y FLETE"></option><option value="VENTA DE GENERADORES"></option><option value="VENTA DE EQUIPO ELÉCTRICO"></option><option value="SERVICIO DE MANTENIMIENTO"></option></datalist>
+<template id="item-template">
+  <div class="item">
+    <div class="item-head"><strong class="item-n">Concepto 1</strong><button type="button" class="item-remove" aria-label="Quitar concepto"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg></button></div>
+    <div class="q-field"><label>Descripción</label><input name="concepto" list="catalogo" placeholder="Ej. Renta de plataforma de tijera"></div>
+    <div class="q-row three">
+      <div class="q-field"><label>Equipos</label><input name="piezas" type="number" min="1" value="1" inputmode="numeric"></div>
+      <div class="q-field"><label>Periodo</label><input name="periodo" placeholder="Ej. 28 días"></div>
+      <div class="q-field"><label>Precio unitario</label><input name="precio" inputmode="decimal" placeholder="$0.00"></div>
+    </div>
+    <div class="item-total"><span>Importe</span><strong>Por definir</strong></div>
+  </div>
+</template>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img class="footer-logo" src="assets/img/logo-bdc.png" alt="Proyectos BDC, equipos y maquinarias para tus proyectos" />
+        <p>Renta, venta y servicio de plantas de luz, plataformas de elevación, grúas y maquinaria pesada en Cancún, Riviera Maya y el sureste de México.</p>
+        <div class="social-row">
+          <a href="https://www.facebook.com/siape.cun" target="_blank" rel="noopener" aria-label="Facebook"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.25"/><path d="M14.25 8.5h-1.5a1.5 1.5 0 0 0-1.5 1.5V12H9.5v2h1.75v5.25h2V14h1.6l.25-2h-1.85v-1.5c0-.28.22-.5.5-.5h1.5V8.5Z"/></svg></a>
+          <a href="https://www.instagram.com/proyectos_.bdc/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.75" y="3.75" width="16.5" height="16.5" rx="4.5"/><circle cx="12" cy="12" r="3.75"/><circle cx="16.6" cy="7.4" r="0.75" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#" data-wa-link aria-label="WhatsApp"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 0 1-.825-.242m9.345-8.334a2.126 2.126 0 0 0-.476-.095 48.64 48.64 0 0 0-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0 0 11.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155"/></svg></a>
+          <a href="tel:+529983218897" aria-label="Llamar"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Equipos y servicios</h4>
+        <ul>
+          <li><a href="generadores.html">Plantas de luz</a></li>
+          <li><a href="elevacion.html">Plataformas y grúas</a></li>
+          <li><a href="maquinaria.html">Maquinaria y flete</a></li>
+          <li><a href="mantenimiento.html">Mantenimiento a plantas</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="index.html#zonas">Zonas de servicio</a></li>
+          <li><a href="galeria.html">Galería</a></li>
+          <li><a href="cotizar.html">Generar cotización</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="#" data-wa-link>WhatsApp: 998 321 8897</a></li>
+          <li><a href="tel:+529983218897">Teléfono: 998 321 8897</a></li>
+          <li><a href="mailto:proyectoss.bdc@gmail.com">proyectoss.bdc@gmail.com</a></li>
+          <li><a href="https://www.instagram.com/proyectos_.bdc/" target="_blank" rel="noopener">Instagram: @proyectos_.bdc</a></li>
+          <li>Cancún, Quintana Roo y sureste de México</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Proyectos BDC. Todos los derechos reservados.</span>
+      <span>Equipos y maquinarias para tus proyectos</span>
+    </div>
+  </div>
+</footer>
+
+<a href="#" data-wa-link class="wa-float" aria-label="Escríbenos por WhatsApp"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 0 1-.825-.242m9.345-8.334a2.126 2.126 0 0 0-.476-.095 48.64 48.64 0 0 0-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0 0 11.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155"/></svg></a>
+
+<script src="js/main.js?v=5"></script>
+<script src="js/cotizacion.js?v=5"></script>
+</body>
+</html>

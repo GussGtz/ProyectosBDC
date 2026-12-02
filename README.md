@@ -15,8 +15,11 @@ proyectos-bdc/
 ├── mantenimiento.html  Mantenimiento a plantas generadoras
 ├── galeria.html        Galería de equipos y promociones (con filtros)
 ├── contacto.html       Formulario -> WhatsApp
+├── cotizar.html        Generador de cotizaciones en PDF (formato F-001507)
 ├── css/styles.css
 ├── js/main.js          Número de WhatsApp en la constante BDC
+├── js/cotizacion.js    Lógica del cotizador y PDF vectorial (jsPDF)
+├── css/cotizacion.css  Estilos del cotizador y del documento
 └── assets/img/
     ├── logo-bdc.png    Logo completo (fondo transparente)
     ├── logo-gear.png   Engrane (header)

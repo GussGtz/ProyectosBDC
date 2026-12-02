@@ -64,3 +64,17 @@ Bitácora de control del desarrollo del sitio web de Proyectos BDC. Cada entrada
 - Se retiraron del inicio los flyers promocionales (siguen en Galería).
 - JS reescrito: menú móvil, carrusel con pausa al pasar el mouse, visor de galería, filtros y formulario.
 - Verificado sin desbordes ni textos encimados en 320–1920 px en las 7 páginas; todos los botones de WhatsApp van al 998 321 8897.
+
+---
+
+## 2026-12-02 — Generador de cotizaciones en PDF (formato F-001507)
+
+**Hecho:**
+- Nueva página `cotizar.html` con formulario por pasos (datos de la cotización, cliente, conceptos, textos), vista previa en vivo y botones Descargar PDF, Imprimir y Enviar por WhatsApp.
+- El PDF replica el formato de la cotización de referencia F-001507 (A3, 842 × 1191 pt): lateral negro con folio, logo, pestañas Venta/Renta/Mantenimiento y datos de contacto; franjas doradas; título COTIZACIÓN en Times con subrayado degradado; fecha "Cancún, Q. Roo Martes, 1 de diciembre del 2026"; píldoras de datos; tabla con banda negra; Subtotal, IVA(16%) y TOTAL con líneas doradas; condiciones comerciales, requisitos, cierre y franja de marcas.
+- Se genera en vectores con jsPDF (Helvetica y Times, igual que el original): texto nítido y seleccionable. Logo, pestañas, barras de contacto y franja de marcas se tomaron del PDF original (`assets/img/cotizacion/`).
+- Cálculo automático: importe = equipos × precio unitario; subtotal, IVA 16% opcional y total en MXN. Columna "Cant." muestra el periodo (ej. "28 días") o "2 × 1 mes".
+- Folio consecutivo automático (inicia en F-001508, se guarda por navegador), fecha del día, título de tabla y texto de presentación automáticos (editables), borrador guardado.
+- Con muchos conceptos el documento se compacta para caber en una hoja; si aun así no cabe, avisa.
+- Los botones "Cotizar" del header, "Generar cotización" del menú, las tarjetas de equipo (llegan con el equipo precargado) y la franja de cierre de cada página llevan a la nueva sección. Los botones "por WhatsApp" siguen enviando a WhatsApp.
+- Verificado: PDF comparado contra el original lado a lado; prueba con 7 conceptos; sin desbordes en 320–1920 px.
