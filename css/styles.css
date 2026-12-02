@@ -401,3 +401,11 @@ section { padding: 72px 0; }
 /* Anclas: compensar el header fijo */
 [id] { scroll-margin-top: 150px; }
 @media (max-width: 960px) { [id] { scroll-margin-top: 80px; } }
+
+/* Header: WhatsApp del mismo tamaño que Facebook e Instagram */
+.header-right .icon-btn { width: auto; height: auto; }
+.header-right .icon-btn .icon { width: 20px; height: 20px; }
+@media (max-width: 960px) {
+  .header-right .icon-btn { width: 40px; height: 40px; }
+  .header-right .icon-btn .icon { width: 22px; height: 22px; }
+}
