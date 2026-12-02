@@ -47,3 +47,20 @@ Bitácora de control del desarrollo del sitio web de Proyectos BDC. Cada entrada
 - Sin emojis: solo íconos SVG.
 - WhatsApp: todos los botones (`data-wa-link`) usan el número de las imágenes de cotización, 998 321 8897 (`BDC.whatsappNumber = "529983218897"`). Se revisó el teléfono de las 50 publicaciones de la galería: se retiraron la 49 (decía 998 331 8897) y la 19 (decía "Servicio a todo el Perú"). Quedan 48.
 - Instagram: se agregó @proyectos_.bdc (https://www.instagram.com/proyectos_.bdc/) junto a Facebook en el footer de todas las páginas (ícono y texto) y en la tarjeta de contacto.
+
+---
+
+## 2026-12-02 — Rediseño corporativo (v4) inspirado en hercrentals.com
+
+**Motivo:** el cliente pidió una estética más tradicional y empresarial, enfocada a la industria de renta de equipo, tomando como inspiración completa el sitio de Herc Rentals (logo, menú, elementos, páginas y experiencia).
+
+**Hecho:**
+- Se estudió el sistema de diseño de hercrentals.com: tipografía Gotham Narrow en altas y bajas, negro/blanco con grises neutros (#f6f6f6, #666, #d7d7d7), amarillo solo como acento, botones tipo píldora (amarillo sólido o contorno de 1 px), tarjetas sobrias con 6 px de radio, header de dos barras con logo centrado.
+- CSS reescrito desde cero (`css/styles.css`): tipografía Barlow / Barlow Semi Condensed, paleta negro, blanco, grises y amarillo #f5b80d como acento. Sin degradados llamativos, franjas de seguridad, marcos dorados ni brillos.
+- Header: barra negra con logo centrado, selector tipo píldora "Cotizar | teléfono" a la izquierda y enlaces de utilidad (Zonas de servicio, Contacto, Facebook, Instagram) a la derecha; segunda barra con el menú alineado a la izquierda, subrayado amarillo en la página activa y botón píldora "Solicitar cotización". En celular: hamburguesa a la izquierda, logo al centro y WhatsApp a la derecha, con menú desplegable.
+- Hero: carrusel panorámico 3:1 (la proporción real de las fotos, sin recortes), texto por diapositiva sobre degradado oscuro a la izquierda; en celular el texto va debajo de la foto.
+- Inicio reorganizado: Equipos más solicitados (tarjetas de producto), Explora nuestros equipos y servicios (mosaico de categorías), Quiénes somos con cifras, Zonas de servicio, Industrias que atendemos, banner de Mantenimiento, Cómo rentar con nosotros, Preguntas frecuentes (acordeón), franja negra de cotización y footer negro.
+- Páginas interiores con la misma estructura: hero con migas de pan, tarjetas de equipo con especificaciones y botón "Cotizar", tipos de equipo en mosaico, bloque con foto, modalidades de renta, "También te puede interesar" y franja de cotización. Contacto con tarjeta de información, formulario y preguntas frecuentes.
+- Se retiraron del inicio los flyers promocionales (siguen en Galería).
+- JS reescrito: menú móvil, carrusel con pausa al pasar el mouse, visor de galería, filtros y formulario.
+- Verificado sin desbordes ni textos encimados en 320–1920 px en las 7 páginas; todos los botones de WhatsApp van al 998 321 8897.

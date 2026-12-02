@@ -1,27 +1,21 @@
 // ============================================
-// PROYECTOS BDC — Interacciones del sitio
+// PROYECTOS BDC — Interacciones del sitio (v4)
 // ============================================
 
-// --- Config central: número de WhatsApp y mensaje por defecto ---
+// Número de WhatsApp (el mismo de las imágenes de cotización): 998 321 8897
 const BDC = {
-  whatsappNumber: "529983218897", // 998 321 8897 (52 + 10 dígitos)
+  whatsappNumber: "529983218897",
   defaultMessage: "Hola Proyectos BDC, me gustaría cotizar la renta de un equipo."
 };
 
 document.addEventListener("DOMContentLoaded", () => {
   setYear();
-  initHeaderScroll();
   initMobileNav();
   initActiveLink();
   initReveal();
   initWhatsAppLinks();
   initContactForm();
-  initHeroSliders();
-  initBrandsCarousel();
-  initParallax();
-  initCounters();
-  initPortfolioFilter();
-  initPortfolioTouch();
+  initHeroSlider();
   initLightbox();
   initPromoFilter();
 });
@@ -31,34 +25,28 @@ function setYear() {
   if (el) el.textContent = new Date().getFullYear();
 }
 
-function initHeaderScroll() {
-  const header = document.querySelector(".site-header");
-  if (!header) return;
-  const onScroll = () => {
-    header.classList.toggle("scrolled", window.scrollY > 40);
-  };
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
-}
-
 function initMobileNav() {
   const toggle = document.querySelector(".nav-toggle");
-  const nav = document.querySelector(".main-nav");
-  if (!toggle || !nav) return;
+  const row = document.querySelector(".nav-row");
+  if (!toggle || !row) return;
+  const close = () => {
+    row.classList.remove("open");
+    toggle.classList.remove("active");
+    toggle.setAttribute("aria-expanded", "false");
+  };
   toggle.addEventListener("click", () => {
-    nav.classList.toggle("open");
-    toggle.classList.toggle("active");
+    const open = row.classList.toggle("open");
+    toggle.classList.toggle("active", open);
+    toggle.setAttribute("aria-expanded", String(open));
   });
-  nav.querySelectorAll("a").forEach((a) =>
-    a.addEventListener("click", () => nav.classList.remove("open"))
-  );
+  row.querySelectorAll("a").forEach((a) => a.addEventListener("click", close));
+  window.addEventListener("resize", () => { if (window.innerWidth > 960) close(); });
 }
 
 function initActiveLink() {
   const current = location.pathname.split("/").pop() || "index.html";
   document.querySelectorAll(".main-nav a").forEach((a) => {
-    const href = a.getAttribute("href");
-    if (href === current) a.classList.add("active");
+    if (a.getAttribute("href") === current) a.classList.add("active");
   });
 }
 
@@ -68,21 +56,15 @@ function initReveal() {
     items.forEach((i) => i.classList.add("in-view"));
     return;
   }
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("in-view");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0 }
-  );
-  items.forEach((i, idx) => {
-    i.style.setProperty("--i", idx % 6);
-    observer.observe(i);
-  });
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in-view");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0 });
+  items.forEach((i) => observer.observe(i));
 }
 
 function buildWaLink(message) {
@@ -92,58 +74,43 @@ function buildWaLink(message) {
 
 function initWhatsAppLinks() {
   document.querySelectorAll("[data-wa-link]").forEach((el) => {
-    const customMsg = el.getAttribute("data-wa-message");
-    el.setAttribute("href", buildWaLink(customMsg));
+    el.setAttribute("href", buildWaLink(el.getAttribute("data-wa-message")));
     el.setAttribute("target", "_blank");
     el.setAttribute("rel", "noopener");
   });
 }
 
-function initHeroSliders() {
-  document.querySelectorAll(".hero-slider").forEach((slider) => {
-    const slides = Array.from(slider.querySelectorAll(".hero-slide"));
-    if (slides.length < 2) return;
+function initHeroSlider() {
+  const hero = document.querySelector(".hero");
+  if (!hero) return;
+  const slides = Array.from(hero.querySelectorAll(".hero-slide"));
+  if (slides.length < 2) return;
+  const dots = Array.from(hero.querySelectorAll(".hero-dots button"));
+  let current = 0;
+  let timer = null;
 
-    const hero = slider.closest(".hero");
-    const dotsWrap = hero.querySelector(".hero-dots");
-    const dots = dotsWrap ? Array.from(dotsWrap.querySelectorAll("button")) : [];
-    let current = slides.findIndex((s) => s.classList.contains("active"));
-    if (current < 0) current = 0;
-    let timer = null;
+  const show = (index) => {
+    slides[current].classList.remove("active");
+    dots[current] && dots[current].classList.remove("active");
+    current = (index + slides.length) % slides.length;
+    slides[current].classList.add("active");
+    dots[current] && dots[current].classList.add("active");
+    const img = slides[current].querySelector("img[loading=lazy]");
+    if (img) img.loading = "eager";
+  };
+  const restart = () => {
+    clearInterval(timer);
+    timer = setInterval(() => show(current + 1), 7000);
+  };
 
-    const media = Array.from(hero.querySelectorAll(".hero-media img"));
-
-    const show = (index) => {
-      slides[current].classList.remove("active");
-      dots[current] && dots[current].classList.remove("active");
-      media[current] && media[current].classList.remove("active");
-      current = (index + slides.length) % slides.length;
-      slides[current].classList.add("active");
-      dots[current] && dots[current].classList.add("active");
-      if (media[current]) {
-        media[current].loading = "eager";
-        media[current].classList.add("active");
-      }
-    };
-
-    const next = () => show(current + 1);
-    const prev = () => show(current - 1);
-
-    const restart = () => {
-      clearInterval(timer);
-      timer = setInterval(next, 5500);
-    };
-
-    const nextBtn = hero.querySelector(".hero-arrow.next");
-    const prevBtn = hero.querySelector(".hero-arrow.prev");
-    if (nextBtn) nextBtn.addEventListener("click", () => { next(); restart(); });
-    if (prevBtn) prevBtn.addEventListener("click", () => { prev(); restart(); });
-    dots.forEach((dot, i) =>
-      dot.addEventListener("click", () => { show(i); restart(); })
-    );
-
-    restart();
-  });
+  const next = hero.querySelector(".hero-arrow.next");
+  const prev = hero.querySelector(".hero-arrow.prev");
+  next && next.addEventListener("click", () => { show(current + 1); restart(); });
+  prev && prev.addEventListener("click", () => { show(current - 1); restart(); });
+  dots.forEach((d, i) => d.addEventListener("click", () => { show(i); restart(); }));
+  hero.addEventListener("mouseenter", () => clearInterval(timer));
+  hero.addEventListener("mouseleave", restart);
+  restart();
 }
 
 function initLightbox() {
@@ -340,181 +307,6 @@ function initLightbox() {
     else if (e.deltaY < -15) { prev(); wheelLock = true; }
     if (wheelLock) setTimeout(() => { wheelLock = false; }, 500);
   }, { passive: false });
-}
-
-function initPortfolioFilter() {
-  const buttons = document.querySelectorAll(".filter-btn");
-  const items = document.querySelectorAll(".portfolio-item");
-  if (!buttons.length || !items.length) return;
-
-  const isMobile = () => window.matchMedia("(max-width: 768px)").matches;
-
-  const applyFilter = (filter) => {
-    const perCategoryCount = {};
-    items.forEach((item) => {
-      const category = item.getAttribute("data-category");
-      let match = filter === "all" || category === filter;
-      if (match && filter === "all" && isMobile()) {
-        perCategoryCount[category] = (perCategoryCount[category] || 0) + 1;
-        if (perCategoryCount[category] > 2) match = false;
-      }
-      if (match) {
-        item.style.display = "";
-        requestAnimationFrame(() => item.classList.remove("is-hidden"));
-      } else {
-        item.classList.add("is-hidden");
-        setTimeout(() => {
-          if (item.classList.contains("is-hidden")) item.style.display = "none";
-        }, 350);
-      }
-    });
-  };
-
-  buttons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      if (btn.classList.contains("active")) return;
-      buttons.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      applyFilter(btn.getAttribute("data-filter"));
-    });
-  });
-
-  const initialFilter = document.querySelector(".filter-btn.active")?.getAttribute("data-filter") || "all";
-  applyFilter(initialFilter);
-
-  let resizeTimer;
-  window.addEventListener("resize", () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => {
-      const current = document.querySelector(".filter-btn.active")?.getAttribute("data-filter") || "all";
-      if (current === "all") applyFilter(current);
-    }, 200);
-  });
-}
-
-function initPortfolioTouch() {
-  if (!window.matchMedia("(hover: none)").matches) return;
-  const items = document.querySelectorAll(".portfolio-item.portfolio-more");
-  if (!items.length) return;
-
-  items.forEach((item) => {
-    item.addEventListener("click", (e) => {
-      if (!item.classList.contains("touched")) {
-        e.preventDefault();
-        items.forEach((other) => other.classList.remove("touched"));
-        item.classList.add("touched");
-      }
-    });
-  });
-
-  document.addEventListener("click", (e) => {
-    if (!e.target.closest(".portfolio-item.portfolio-more")) {
-      items.forEach((item) => item.classList.remove("touched"));
-    }
-  });
-}
-
-function initCounters() {
-  const counters = document.querySelectorAll("[data-count-to]");
-  if (!counters.length) return;
-
-  const animate = (el) => {
-    const target = parseInt(el.getAttribute("data-count-to"), 10) || 0;
-    const prefix = el.getAttribute("data-prefix") || "";
-    const suffix = el.getAttribute("data-suffix") || "";
-    const duration = 1600;
-    const start = performance.now();
-
-    const step = (now) => {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const value = Math.round(target * eased);
-      el.textContent = `${prefix}${value.toLocaleString("es-MX")}${suffix}`;
-      if (progress < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  };
-
-  if (!("IntersectionObserver" in window)) {
-    counters.forEach(animate);
-    return;
-  }
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          animate(entry.target);
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.4 }
-  );
-  counters.forEach((el) => observer.observe(el));
-}
-
-function initParallax() {
-  const els = Array.from(document.querySelectorAll("[data-parallax]"));
-  if (!els.length) return;
-
-  let ticking = false;
-
-  const update = () => {
-    const viewportH = window.innerHeight;
-    els.forEach((el) => {
-      const parent = el.parentElement;
-      const rect = parent.getBoundingClientRect();
-      const speed = parseFloat(el.getAttribute("data-parallax")) || 0.25;
-      const centerOffset = rect.top + rect.height / 2 - viewportH / 2;
-      el.style.transform = `translateY(${(-centerOffset * speed).toFixed(1)}px)`;
-    });
-    ticking = false;
-  };
-
-  const onScroll = () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(update);
-  };
-
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll);
-  update();
-}
-
-function initBrandsCarousel() {
-  document.querySelectorAll(".brands-carousel").forEach((carousel) => {
-    const track = carousel.querySelector("[data-brands-track]");
-    const wrap = carousel.querySelector(".brands-track-wrap");
-    if (!track || !wrap) return;
-    const cards = Array.from(track.children);
-    if (!cards.length) return;
-
-    const prevBtn = carousel.querySelector(".brands-arrow.prev");
-    const nextBtn = carousel.querySelector(".brands-arrow.next");
-    let index = 0;
-
-    const cardStep = () => cards[0].getBoundingClientRect().width + 20;
-    const visibleCount = () => Math.max(1, Math.floor(wrap.offsetWidth / cardStep()));
-    const maxIndex = () => Math.max(0, cards.length - visibleCount());
-
-    const render = () => {
-      index = Math.min(Math.max(index, 0), maxIndex());
-      track.style.transform = `translateX(-${index * cardStep()}px)`;
-    };
-
-    nextBtn && nextBtn.addEventListener("click", () => {
-      index = index >= maxIndex() ? 0 : index + 1;
-      render();
-    });
-    prevBtn && prevBtn.addEventListener("click", () => {
-      index = index <= 0 ? maxIndex() : index - 1;
-      render();
-    });
-    window.addEventListener("resize", render);
-    render();
-  });
 }
 
 function initContactForm() {
