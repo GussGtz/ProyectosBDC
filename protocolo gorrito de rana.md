@@ -105,3 +105,4 @@ Bitácora de control del desarrollo del sitio web de Proyectos BDC. Cada entrada
 - Se quitó del cotizador la casilla "Incluir flete", el cálculo por zona y la promoción de flete. La zona queda solo como dato de ubicación del cliente (`js/precios.js` ya no tiene precios de flete).
 - En las condiciones comerciales se agrega "No incluye servicio de traslado." (no aparece si el cliente agrega a propósito el servicio de remolque y flete del catálogo de Maquinaria).
 - Nota en la página: "No incluyen servicio de traslado."
+- Botones de WhatsApp: se reemplazó el ícono de globo de chat por el logotipo oficial de WhatsApp en todo el sitio (header, botones, footer, contacto, cotizador y botón flotante).
